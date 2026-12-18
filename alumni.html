@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlumniConnect - Alumni</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f3ff}
+nav{background:#4c1d95;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#4c1d95;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:260px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002}
+.avatar{font-size:60px;margin-bottom:12px}
+.card h3{color:#4c1d95;margin-bottom:8px}
+.card p{color:#555;margin:5px 0}
+.badge{display:inline-block;background:#ede9fe;color:#4c1d95;padding:5px 14px;border-radius:15px;font-weight:bold;margin-top:10px}
+button{background:#7c3aed;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:16px}
+button:hover{background:#4c1d95}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 AlumniConnect</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="alumni.html">Alumni</a>
+<a href="events.html">Events</a>
+<a href="jobs.html">Jobs</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>👥 Alumni Directory</h1>
+<input id="search" placeholder="🔍 Search alumni, company, batch..." onkeyup="searchAlumni()">
+
+<div class="grid">
+<div class="card"><div class="avatar">👩‍💻</div><h3>Priya Sharma</h3><p>Software Engineer</p><p>Google</p><span class="badge">Batch 2020</span><br><button onclick="connect('Priya Sharma')">Connect</button></div>
+<div class="card"><div class="avatar">👨‍💼</div><h3>Arun Kumar</h3><p>Product Manager</p><p>Amazon</p><span class="badge">Batch 2019</span><br><button onclick="connect('Arun Kumar')">Connect</button></div>
+<div class="card"><div class="avatar">👩‍🔬</div><h3>Divya Rani</h3><p>Data Scientist</p><p>Microsoft</p><span class="badge">Batch 2021</span><br><button onclick="connect('Divya Rani')">Connect</button></div>
+<div class="card"><div class="avatar">👨‍🏫</div><h3>Karthik Raj</h3><p>Assistant Professor</p><p>IIT Madras</p><span class="badge">Batch 2018</span><br><button onclick="connect('Karthik Raj')">Connect</button></div>
+<div class="card"><div class="avatar">👩‍⚕️</div><h3>Sneha Patel</h3><p>Doctor</p><p>Apollo Hospital</p><span class="badge">Batch 2017</span><br><button onclick="connect('Sneha Patel')">Connect</button></div>
+<div class="card"><div class="avatar">👨‍🚀</div><h3>Vijay Singh</h3><p>Scientist</p><p>ISRO</p><span class="badge">Batch 2016</span><br><button onclick="connect('Vijay Singh')">Connect</button></div>
+</div>
+</div>
+
+<footer>© 2026 AlumniConnect | Alumni Network Platform</footer>
+
+<script>
+function connect(name){
+alert('Connection request sent to ' + name + ' ✅');
+}
+function searchAlumni(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
