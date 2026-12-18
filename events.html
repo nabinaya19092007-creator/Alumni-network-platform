@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlumniConnect - Events</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f3ff}
+nav{background:#4c1d95;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#4c1d95;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:300px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002;text-align:left}
+.card h2{font-size:42px;margin-bottom:12px}
+.card h3{color:#4c1d95;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+button{background:#7c3aed;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#4c1d95}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 AlumniConnect</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="alumni.html">Alumni</a>
+<a href="events.html">Events</a>
+<a href="jobs.html">Jobs</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>🎉 Alumni Events</h1>
+<input id="search" placeholder="🔍 Search event..." onkeyup="searchEvent()">
+
+<div class="grid">
+<div class="card"><h2>🎓</h2><h3>Annual Alumni Meet</h3><p>📅 Date: 25 Jan 2027</p><p>📍 College Auditorium</p><p>👥 500+ Members</p><button onclick="register('Annual Alumni Meet')">Register Now</button></div>
+<div class="card"><h2>💻</h2><h3>Tech Talk by Seniors</h3><p>📅 Date: 10 Feb 2027</p><p>📍 Online - Zoom</p><p>👥 300+ Members</p><button onclick="register('Tech Talk')">Register Now</button></div>
+<div class="card"><h2>🤝</h2><h3>Career Guidance Session</h3><p>📅 Date: 20 Feb 2027</p><p>📍 Seminar Hall</p><p>👥 200+ Members</p><button onclick="register('Career Guidance')">Register Now</button></div>
+<div class="card"><h2>🏆</h2><h3>Alumni Awards Night</h3><p>📅 Date: 05 Mar 2027</p><p>📍 College Ground</p><p>👥 800+ Members</p><button onclick="register('Alumni Awards Night')">Register Now</button></div>
+<div class="card"><h2>🌱</h2><h3>Tree Plantation Drive</h3><p>📅 Date: 15 Mar 2027</p><p>📍 College Campus</p><p>👥 150+ Members</p><button onclick="register('Tree Plantation Drive')">Register Now</button></div>
+<div class="card"><h2>🎤</h2><h3>Startup Stories</h3><p>📅 Date: 28 Mar 2027</p><p>📍 Innovation Centre</p><p>👥 250+ Members</p><button onclick="register('Startup Stories')">Register Now</button></div>
+</div>
+</div>
+
+<footer>© 2026 AlumniConnect | Alumni Network Platform</footer>
+
+<script>
+function register(eventName){
+alert(eventName + ' Registration Successful ✅');
+window.location.href='login.html';
+}
+function searchEvent(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
