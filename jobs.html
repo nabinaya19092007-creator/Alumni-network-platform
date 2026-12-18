@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlumniConnect - Jobs</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f3ff}
+nav{background:#4c1d95;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-weight:bold}
+nav a:hover{color:#facc15}
+.container{max-width:1100px;margin:35px auto;padding:0 20px;text-align:center}
+h1{color:#4c1d95;margin-bottom:20px}
+#search{width:100%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:25px;margin-bottom:30px}
+.grid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.card{background:#fff;width:300px;padding:28px;border-radius:16px;box-shadow:0 4px 15px #0002;text-align:left}
+.card h2{font-size:42px;margin-bottom:12px}
+.card h3{color:#4c1d95;margin-bottom:10px}
+.card p{color:#555;margin:6px 0}
+.badge{display:inline-block;background:#ede9fe;color:#4c1d95;padding:5px 14px;border-radius:15px;font-weight:bold;margin-top:10px}
+button{background:#7c3aed;color:#fff;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#4c1d95}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:45px}
+</style>
+</head>
+<body>
+<nav>
+<h2>🎓 AlumniConnect</h2>
+<div>
+<a href="index.html">Home</a>
+<a href="alumni.html">Alumni</a>
+<a href="events.html">Events</a>
+<a href="jobs.html">Jobs</a>
+<a href="login.html">Login</a>
+</div>
+</nav>
+
+<div class="container">
+<h1>💼 Job Opportunities</h1>
+<input id="search" placeholder="🔍 Search job, company..." onkeyup="searchJob()">
+
+<div class="grid">
+<div class="card"><h2>💻</h2><h3>Software Developer</h3><p>🏢 Google</p><p>📍 Bangalore</p><p>💰 ₹12 LPA</p><span class="badge">Posted by Priya, 2020</span><br><button onclick="apply('Software Developer')">Apply Now</button></div>
+<div class="card"><h2>📊</h2><h3>Data Analyst</h3><p>🏢 Microsoft</p><p>📍 Hyderabad</p><p>💰 ₹10 LPA</p><span class="badge">Posted by Divya, 2021</span><br><button onclick="apply('Data Analyst')">Apply Now</button></div>
+<div class="card"><h2>🎨</h2><h3>UI/UX Designer</h3><p>🏢 Amazon</p><p>📍 Chennai</p><p>💰 ₹9 LPA</p><span class="badge">Posted by Arun, 2019</span><br><button onclick="apply('UI/UX Designer')">Apply Now</button></div>
+<div class="card"><h2>📱</h2><h3>App Developer</h3><p>🏢 Flipkart</p><p>📍 Bangalore</p><p>💰 ₹11 LPA</p><span class="badge">Posted by Karthik, 2018</span><br><button onclick="apply('App Developer')">Apply Now</button></div>
+<div class="card"><h2>🔐</h2><h3>Cyber Security Analyst</h3><p>🏢 TCS</p><p>📍 Pune</p><p>💰 ₹8 LPA</p><span class="badge">Posted by Sneha, 2017</span><br><button onclick="apply('Cyber Security Analyst')">Apply Now</button></div>
+<div class="card"><h2>🤖</h2><h3>AI Engineer</h3><p>🏢 Infosys</p><p>📍 Remote</p><p>💰 ₹14 LPA</p><span class="badge">Posted by Vijay, 2016</span><br><button onclick="apply('AI Engineer')">Apply Now</button></div>
+</div>
+</div>
+
+<footer>© 2026 AlumniConnect | Alumni Network Platform</footer>
+
+<script>
+function apply(job){
+alert(job + ' Application Submitted ✅');
+window.location.href='login.html';
+}
+function searchJob(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
